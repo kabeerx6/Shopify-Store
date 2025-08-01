@@ -1,0 +1,146 @@
+<div class="custom-table">
+    <div class="background">
+        <div class="custom-table-block-wrapper">
+            {% for block in section.blocks %}
+                {% if block.type == 'tb-svg-block' %}
+                    <div class="custom-table-block-wrapper-item">
+                        {% if block.settings.h-svg %}
+                            <div class="custom-table-block-wrapper-item-svg">
+                                {{ block.settings.h-svg }}
+                            </div>
+                        {% endif %}
+                        {% if block.settings.t-text %}
+                            <div class="custom-table-block-wrapper-item-text">
+                                <p>{{ block.settings.t-text }}</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+        <div class="custom-table-wrapper">
+            <div class="custom-table-wrapper-content">
+                {% if section.settings.r-title != blank %}
+                    <div class="custom-table-wrapper-content-title">
+                        {{ section.settings.r-title }}
+                    </div>
+                {% endif %}
+                {% if section.settings.t-des != blank %}
+                    <div class="custom-table-wrapper-content-des">
+                        {{ section.settings.t-des }}
+                    </div>
+                {% endif %}
+                {% if section.settings.t-btn != blank %}
+                    <div class="custom-table-wrapper-content-btn">
+                        {{ section.settings.t-btn }}
+                    </div>
+                {% endif %}
+            </div>
+            <div class="custom-table-wrapper-table">
+                <div class="custom-table-wrapper-table-content-heading">
+                    {% if section.settings.t-table-head-text1 != blank %}
+                        <p>{{ section.settings.t-table-head-text1 }}</p>
+                    {% endif %}
+                    {% if section.settings.t-table-head-text2 != blank %}
+                        <p>{{ section.settings.t-table-head-text2 }}</p>
+                    {% endif %}
+                </div>
+                <table class="custom-table-wrapper-table-content">
+                    <tbody class="custom-table-wrapper-table-content-body">
+                        {% for block in section.blocks %}
+                            {% if block.type == 'tb-data-block' %}
+                                <tr>
+                                    {% if block.settings.r-title != blank %}
+                                        <td>{{ block.settings.r-title }}</td>
+                                    {% endif %}
+                                    {% if block.settings.t-num1 != blank %}
+                                        <td>{{ block.settings.t-num1 }}</td>
+                                    {% endif %}
+                                    {% if block.settings.t-num2 != blank %}
+                                        <td>{{ block.settings.t-num2 }}</td>
+                                    {% endif %}
+                                </tr>
+                            {% endif %} 
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>          
+        </div>
+    </div>
+</div>
+{% schema %}
+    {
+      "name": "custom-table",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "r-title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "t-des",
+          "label": "Des"
+        },
+        {
+          "type": "text",
+          "id": "t-btn",
+          "label": "Btn"
+        },
+        {
+          "type": "text",
+          "id": "t-table-head-text1",
+          "label": "Table head text1"
+        },
+        {
+          "type": "text",
+          "id": "t-table-head-text2",
+          "label": "Table head text2"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "tb-svg-block",
+          "name": "Tb-svg-block",
+          "settings": [
+            {
+              "type": "html",
+              "id": "h-svg",
+              "label": "Svg"
+            },
+            {
+              "type": "text",
+              "id": "t-text",
+              "label": "Text"
+            }
+          ]
+        },
+        {
+          "type": "tb-data-block",
+          "name": "Tb-data-block",
+          "settings": [
+            {
+              "type": "richtext",
+              "id": "r-title",
+              "label": "Title"
+            },
+            {
+              "type": "text",
+              "id": "t-num1",
+              "label": "Num1"
+            },
+            {
+              "type": "text",
+              "id": "t-num2",
+              "label": "Num2"
+            }
+          ]
+        }
+      ],
+      "presets": [
+        {
+          "name": "custom-table"
+        }
+      ]
+    }
+    {% endschema %}

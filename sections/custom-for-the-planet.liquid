@@ -1,0 +1,94 @@
+<div class="for-the-planet-container-parent">
+  <div class="for-the-planet-container">
+    <div class="for-the-planet-container-top">
+      <div class="for-the-planet-container-top-heading">
+        <p>{{ section.settings['container-heading'] }}</p>
+      </div>
+      <div class="for-the-planet-container-top-description">
+        <p>
+          {{ section.settings['container-description'] }}
+        </p>
+      </div>
+    </div>
+    <div class="for-the-planet-container-bottom">
+      <div
+        class="for-the-planet-container-bottom-inner-container"
+        style="background-image: url({{ section.settings.container-bg-img }});"
+      >
+        {% for block in section.blocks %}
+          {% if block.type == 'rectangles-section' %}
+            <div class="for-the-planet-container-bottom-rectangle">
+              <div class="for-the-planet-container-bottom-rectangle-left">
+                <div class="for-the-planet-container-bottom-rectangle-left-img">
+                  {{ block.settings['rectangle-svg-left'] }}
+                </div>
+                <div class="for-the-planet-container-bottom-rectangle-left-text">
+                  {{ block.settings['rectangle-text-left'] }}
+                </div>
+              </div>
+              <div class="for-the-planet-container-bottom-rectangle-right">
+                <div class="for-the-planet-container-bottom-rectangle-right-img">
+                  {{ block.settings['rectangle-svg-right'] }}
+                </div>
+                <div class="for-the-planet-container-bottom-rectangle-right-text">
+                  {{ block.settings['rectangle-text-right'] }}
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "For The Planet",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "container-bg-img",
+      "label": "Container Background"
+    },
+    {
+      "type": "richtext",
+      "id": "container-heading",
+      "label": "Container Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "container-description",
+      "label": "Container Descrption"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "rectangles-section",
+      "name": "Rectangles Section",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "rectangle-svg-left",
+          "label": "SVG"
+        },
+        {
+          "type": "richtext",
+          "id": "rectangle-text-left",
+          "label": "Text"
+        },
+        {
+          "type": "richtext",
+          "id": "rectangle-text-right",
+          "label": "Text"
+        },
+        {
+          "type": "textarea",
+          "id": "rectangle-svg-right",
+          "label": "SVG"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

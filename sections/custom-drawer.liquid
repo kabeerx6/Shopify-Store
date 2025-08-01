@@ -1,0 +1,42 @@
+<div class="custom-drawer-container">
+    <div class="custom-drawer">
+        <div class="custom-drawer-title">
+            <span>Your Cart Drawer {{ cart.item_count }}</span> 
+            <button type="button" class="custom-drawer-close">X</button>
+        </div>
+        {% if cart.empty? %}
+            <div class="custom-drawer-empty">
+                <p>Empty Cart</p>
+                <a href="/">Continue Shopping</a>
+            </div>
+            {% else %}
+                <ul class="custom-drawer-wrapper">
+                    {% for line_item in cart.items %}
+                        <div class="custom-drawer-wrapper-item">
+                            <img src="{{ line_item.image |  img_url: '150x' }}" alt="error" class="custom-drawer-wrapper-item-img">
+                            <div class="custom-drawer-wrapper-item-title">
+                                {{ line_item.title }}
+                            </div>
+                            <div class="custom-drawer-wrapper-item-quantity">
+                                {{ line_item.quantity }}
+                            </div>
+                            <div class="custom-drawer-wrapper-item-price">
+                                {{ line_item.price | money }}
+                            </div>
+                            <button type="button" product-id="{{ line_item.variant_id }}" class="custom-drawer-wrapper-item-remove">
+                                <svg viewBox="0 0 24.00 24.00" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round" stroke="#CCCCCC" stroke-width="0.384"></g><g id="SVGRepo_iconCarrier"> <path d="M16 9L13.0001 11.9999M13.0001 11.9999L10 15M13.0001 11.9999L10.0002 9M13.0001 11.9999L16.0002 15M8 6H19C19.5523 6 20 6.44772 20 7V17C20 17.5523 19.5523 18 19 18H8L2 12L8 6Z" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g>
+                                </svg>
+                            </button>
+                        </div>
+                    {% endfor %}
+                </ul>
+                <div class="custom-drawer-subtotal">
+                    <span>Total: </span>{{ cart.total_price | money }}
+                </div>
+                <div class="custom-drawer-buttons">
+                    <button type="button" class="custom-drawer-cartP">Cart</button>
+                    <button type="button" class="custom-drawer-checkoutP">Checkout</button>
+                </div>
+        {% endif %}
+    </div>
+</div>

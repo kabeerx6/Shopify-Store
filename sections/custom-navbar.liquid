@@ -1,0 +1,89 @@
+<div class="navbar-container" style="background-color: {{ section.settings.menu-bg-color }};">
+  <div
+    class="navbar"
+    style="background-color: {{ section.settings.menu-bg-color }};"
+  >
+    <div class="navbar-left">
+      <div class="navbar-left-image">
+        {% if section.settings['navbar-logo'] != blank %}
+          <a href="{{ routes.root_url }}">
+            <img src="{{section.settings.navbar-logo |  img_url: 'master' }}" alt="">
+          </a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="navbar-center">
+      <ul class="navbar-center-ul">
+        <li class="navbar-center-li">
+          <a href="{{ routes.root_url }}">Home</a>
+        </li>
+        <li class="navbar-center-li">
+          <a href="{{ routes.collections_url }}">Collections</a>
+        </li>
+        <li class="navbar-center-li">
+          <a href="{{ routes.cart_url }}">Cart</a>
+        </li>
+        <li class="navbar-center-li">
+          <a href="#AboutUs">About Us</a>
+        </li>
+      </ul>
+    </div>
+    {% comment %} Responsive Navbar Start {% endcomment %}
+    <div class="responsive-navbar-container">
+      <div class="responsive-navbar">
+        <ul class="responsive-navbar-ul">
+          <li class="responsive-navbar-li"><a href="{{ routes.root_url }}" target="_blank">Home</a></li>
+          <li class="responsive-navbar-li"><a href="{{ routes.collections_url }}" target="_blank">Collections</a></li>
+          <li class="responsive-navbar-li" target="_blank"><a href="{{ routes.cart_url }}">Cart</a></li>
+          <li class="responsive-navbar-li" target="_blank"><a href="">About Us</a></li>
+        </ul>
+      </div>
+    </div>
+    {% comment %} Responsive Navbar End {% endcomment %}
+    <div class="navbar-right">
+      <div class="navbar-right-search-icon">
+        <div class="navbar-right-search-icon-img">
+          {% if section.settings['search-logo'] != blank %}
+            <img
+              src="{{ section.settings.search-logo |  img_url: 'master' }}"
+              alt=""
+            >
+          {% endif %}
+        </div>
+      </div>
+      <div class="navbar-right-menu-icon">
+        <div class="navbar-right-menu-icon-img">
+          {% if section.settings['menu-logo'] != blank %}
+            <img
+              src="{{ section.settings.menu-logo |  img_url: 'master' }}"
+              alt=""
+            >
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Navbar Settings",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "navbar-logo",
+      "label": "Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "search-logo",
+      "label": "Search Icon"
+    },
+    {
+      "type": "image_picker",
+      "id": "menu-logo",
+      "label": "Menu Icon"
+    }
+  ]
+}
+{% endschema %}

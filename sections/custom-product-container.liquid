@@ -1,0 +1,110 @@
+<style>
+  .mySwiperProduct {
+    width: 1200px;
+    max-width: 1200px;
+    height: 610px;
+    position: relative;
+  }
+
+  .mySwiperProduct swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .mySwiperProduct swiper-slide img {
+  }
+
+  .mySwiperProduct::part(button-next),
+  .mySwiperProduct::part(button-prev) {
+    position: absolute;
+    top: 24px;
+    padding: 10px 18px;
+    color: black;
+    border: 1px solid #341e14;
+  }
+</style>
+
+<div class="product-container-parent">
+  <div class="product-container">
+    <div class="product-container-top">
+      <div class="product-container-top-heading">
+        <p>{{ section.settings['feature-product-heading'] }}</p>
+      </div>
+      <div class="product-container-top-mini-heading">
+        <div class="product-container-top-mini-heading-left">
+          <img src="https://cdn.shopify.com/s/files/1/0727/6412/9494/files/line_design_left.png?v=1739536651" alt="">
+        </div>
+        <div class="product-container-top-mini-heading-text">
+          {{ section.settings['feature-product-mini-heading'] }}
+        </div>
+        <div class="product-container-top-mini-heading-right">
+          <img src="https://cdn.shopify.com/s/files/1/0727/6412/9494/files/line_design_right.png?v=1739536651" alt="">
+        </div>
+      </div>
+    </div>
+    <div class="product-container-bottom">
+      <swiper-container
+        class="mySwiperProduct"
+        pagination="true"
+        pagination-clickable="true"
+        space-between="30"
+        slides-per-view="3"
+        navigation="true"
+      >
+        {% for product in collections[section.settings.col].products %}
+          <swiper-slide>
+            <div class="product">
+              <div class="product-image">
+                <img src="{{ product.featured_image |  img_url: 'master' }}" alt="">
+              </div>
+              <div class="product-text">
+                <div class="product-info">
+                  <p>
+                    <a href="{{ product.url }}" target="_blank">{{ product.title }}</a>
+                  </p>
+                  <p>{{ product.price | money }}</p>
+                </div>
+                <div class="add-to-cart-btn">
+                  <button
+                    type="button"
+                    class="add-to-cart-button"
+                    product-id="{{ product.selected_or_first_available_variant.id }}"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+          </swiper-slide>
+        {% endfor %}
+      </swiper-container>
+    </div>
+    <div class="product-container-view-all-btn">
+      <div class="view-all-btn"><a href="{{ routes.collections_url }}">View All Products</a></div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Feature Product",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "feature-product-heading",
+      "label": "Feature Product Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "feature-product-mini-heading",
+      "label": "Feature Product Mini Heading"
+    },
+    {
+      "type": "collection",
+      "id": "col",
+      "label": "Feature Collection"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,132 @@
+<style>
+    .custom-slider swiper-container{
+        width: 100%;
+    }
+    .custom-slider swiper-slide:nth-of-type(odd){
+      height: 400px;
+      clip-path: border-box polygon(21% 4%, 81% 0%, 100% 15%, 100% 85%, 83% 100%, 17% 100%, 0% 88%, 0% 14%);
+      transform: skew(0deg, 10deg);
+    }
+    .custom-slider swiper-slide:nth-of-type(even){
+        height: 400px;
+    clip-path: border-box polygon(21% 0%, 81% 4%, 100% 15%, 100% 85%, 83% 100%, 17% 100%, 0% 88%, 0% 14%);
+    transform: skew(0deg, -10deg);
+    }
+    .custom-slider swiper-container::part(container){
+        width: 100%;
+        max-width: 1300px;
+        position: relative;
+        padding-top: 60px;
+        margin: auto;
+        margin-top: 18px;
+    }
+    .custom-slider swiper-container::part(button-next){
+        background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 12H18M18 12L13 7M18 12L13 17" stroke="%23ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>') no-repeat center center;
+        background-size: contain;
+        width: 40px;
+        height: 40px;
+        color: rgba(0, 0, 0, 0);
+        transform: skew(0deg, -15deg);
+        border: 1px solid white;
+        position: absolute;
+        top: 30px;
+    }
+    .custom-slider swiper-container::part(button-prev){
+        background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 12H18M6 12L11 7M6 12L11 17" stroke="%23ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>') no-repeat center center;
+        background-size: contain;
+        width: 40px;
+        height: 40px;
+        color: rgba(0, 0, 0, 0);
+        transform: skew(0deg, 15deg);
+        border: 1px solid white;
+        position: absolute;
+        top: 30px;
+    }
+    @media screen and (max-width: 1690px) {
+      .custom-slider swiper-container::part(container){
+        max-width: 950px;
+    }
+  }
+  @media screen and (max-width: 1284px) {
+      .custom-slider swiper-container::part(container){
+        max-width: 575px;
+    } 
+  }
+  @media screen and (max-width: 800px) {
+    .custom-slider swiper-container::part(container){
+      max-width: 350px;  
+  }
+  .custom-slider swiper-slide:nth-of-type(odd) {
+    clip-path: border-box polygon(18% 0%, 81% 0%, 100% 15%, 100% 85%, 83% 100%, 17% 100%, 0% 88%, 0% 14%);
+    transform: skew(0deg, 0deg);
+}
+.custom-slider swiper-slide:nth-of-type(even) {
+    clip-path: border-box polygon(22% 0%, 81% 0%, 100% 15%, 100% 85%, 83% 100%, 17% 100%, 0% 88%, 0% 14%);
+    transform: skew(0deg, 0deg);
+}
+    }
+</style>
+<div class="custom-slider">
+    <div class="slider-bg">
+        <div class="custom-slide-content">
+            {% if section.settings.r-title != blank %}
+                <div class="custom-slider-content-title">
+                    {{ section.settings.r-title }}
+                </div>
+            {% endif %}
+            {% if section.settings.t-des != blank %}
+                <div class="custom-slider-content-des">
+                    {{ section.settings.t-des }}
+                </div>
+            {% endif %}
+        </div>
+        <swiper-container class="custom-slider-wrapper" navigation="true" slides-per-view="4">
+            {% for block in section.blocks %}
+                {% if block.type == 'slide-block' %}
+                    <swiper-slide class="custom-slider-wrapper-slide">
+                        {% if block.settings.t-des != blank %}
+                            <div class="custom-slider-wrapper-slide-des">
+                                {{ block.settings.t-des }}
+                            </div>
+                        {% endif %}
+                    </swiper-slide>
+                {% endif %}
+            {% endfor %}
+        </swiper-container>
+    </div>
+</div>
+{% schema %}
+    {
+      "name": "custom-slider",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "r-title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "t-des",
+          "label": "Des"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "slide-block",
+          "name": "Slide-block",
+          "settings": [
+            {
+              "type": "text",
+              "id": "t-des",
+              "label": "Des"
+            }
+          ]
+        }
+      ],
+      "presets": [
+        {
+          "name": "custom-slider"
+        }
+      ]
+    }
+    {% endschema %}

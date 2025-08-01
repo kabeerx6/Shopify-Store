@@ -1,0 +1,56 @@
+<div class="cart-container-parent" data-money-format="{{ shop.money_format }}">
+  <div class="cart-container">
+    <div class="cart-container-top">
+      <p>Cart Items ({{ cart.item_count }})</p>
+    </div>
+    <div class="cart-container-bottom">
+      {% for item in cart.items %}
+        <div class="cart-container-bottom-item">
+          <div class="cart-container-bottom-item-img">
+            <img src="{{ item.image |  img_url: 'master' }}" alt="">
+          </div>
+          <div class="cart-container-bottom-item-text-content">
+            <div class="cart-container-bottom-item-title">
+              <p>{{ item.title }}</p>
+            </div>
+            <div class="cart-container-bottom-item-price">
+              <p>{{ item.price | money }}</p>
+            </div>
+            <div class="cart-container-bottom-item-quantity">
+              <p>{{ item.quantity }}</p>
+            </div>
+            <div class="cart-container-bottom-item-subtotal">
+              <p>{{ item.final_line_price | money }}</p>
+            </div>
+          </div>
+          <div class="cart-container-bottom-item-remove-btn">
+            <button type="button" class="remove-cart-item" item-id="{{ item.key }}">x</button>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="cart-container-checkout-parent">
+      <div class="cart-container-checkout">
+        <div class="cart-container-checkout-top">
+          <div class="cart-container-checkout-top-total-price">
+            <p>Total Price:</p>
+            <p class="total-price">{{ cart.total_price | money }}</p>
+          </div>
+          <div class="cart-container-checkout-top-total-discount">
+            <p>Total Discount:</p>
+            <p class="total-discount">{{ cart.total_discount | money }}</p>
+          </div>
+          <div class="cart-container-checkout-top-subtotal">
+            <p>Subtotal:</p>
+            <p class="subtotal">{{ cart.total_price | money }}</p>
+          </div>
+        </div>
+        <div class="cart-container-checkout-bottom">
+          <button type="button" class="checkoutBtn">
+            <a href="/cart/checkout" target="_blank">Check Out</a>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
